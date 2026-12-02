@@ -1,0 +1,14 @@
+.tools/
+.gradle/
+.kotlin/
+**/build/
+local.properties
+login*
+history/
+investigation/
+examples/
+/AGENTS.md
+/.agents/
+/.codex/
+*.jks
+*.keystore

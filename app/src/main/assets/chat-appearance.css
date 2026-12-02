@@ -1,0 +1,457 @@
+.ink-chat-reading {
+  --ink-canvas:#141820; --ink-bubble:#232c39; --ink-reply:#244a53;
+  --ink-text:#edf0f5; --ink-muted:#aebaca; --ink-accent:#a0e5d7;
+  --ink-detail:#ffffff19; --ink-dots:none; --ink-art:none;
+}
+.ink-chat-reading[data-ink-scene="fjord"] {
+  --ink-canvas:#101f2a; --ink-bubble:#20313e; --ink-reply:#214b59;
+  --ink-dots:radial-gradient(circle at center,#8adaca19 1px,transparent 1.5px);
+}
+.ink-chat-reading[data-ink-scene="plum"] {
+  --ink-canvas:#221b2c; --ink-bubble:#33293e; --ink-reply:#4b365d;
+  --ink-accent:#efc9ff;
+  --ink-dots:repeating-linear-gradient(135deg,#e7afe708 0 1px,transparent 1px 19px);
+}
+.ink-chat-reading[data-ink-scene="photo"] {
+  --ink-art:linear-gradient(#11182165,#10162199),var(--ink-photo,none);
+}
+.ink-chat-reading:not([data-ink-scene="site"]) {
+  background-color:var(--ink-canvas);
+  background-image:var(--ink-art),var(--ink-dots);
+  background-size:cover,cover,21px 21px;
+  background-position:center;
+}
+.ink-chat-reading[data-ink-scene="fjord"],
+.ink-chat-reading[data-ink-scene="plum"] {background-size:cover,21px 21px}
+.ink-chat-reading :is(.author-region-character-message,.author-region-user-message) {
+  font-size:var(--ink-size,16px) !important; line-height:1.56 !important;
+  border-radius:17px !important; padding:8px 12px !important;
+  overflow-wrap:anywhere; -webkit-user-select:text; user-select:text;
+}
+.ink-chat-reading:not([data-ink-scene="site"]) :is(.author-region-character-message,.author-region-user-message) {
+  color:var(--ink-text) !important; border:1px solid var(--ink-detail);
+}
+.ink-chat-reading:not([data-ink-scene="site"]) .author-region-character-message {background:var(--ink-bubble) !important;border-end-start-radius:5px !important}
+.ink-chat-reading:not([data-ink-scene="site"]) .author-region-user-message {background:var(--ink-reply) !important;border-end-end-radius:5px !important}
+.ink-chat-reading .author-bubble-flat-bottom {border-end-start-radius:0 !important;border-end-end-radius:0 !important}
+.ink-chat-reading :is(.author-region-character-message,.author-region-user-message) :is(p,li) {font-size:inherit !important;line-height:inherit !important}
+.ink-chat-reading :is(.author-region-character-message,.author-region-user-message) p {margin-block:.42em}
+.ink-chat-reading :is(.author-region-character-message,.author-region-user-message) p:first-child {margin-block-start:0}
+.ink-chat-reading :is(.author-region-character-message,.author-region-user-message) p:last-child {margin-block-end:0}
+.ink-chat-reading .author-region-speaker-name {font-size:12px;letter-spacing:.015em}
+.ink-chat-reading:not([data-ink-scene="site"]) .author-region-speaker-name {color:var(--ink-muted) !important}
+.ink-chat-reading ::highlight(ink-dialogue) {color:var(--ink-dialogue,#a0e5d7)}
+.ink-chat-composer {
+  min-width:0; gap:2px; border-radius:24px !important;
+  background:#1e2733 !important; box-shadow:inset 0 0 0 1px #c7e1ff1c;
+  backdrop-filter:none !important;
+}
+.ink-chat-composer #chat-input {
+  min-width:0; background:transparent !important; color:#eef3fa !important;
+  font-size:16px !important; line-height:1.38 !important;
+}
+.ink-chat-composer #chat-input::placeholder {color:#a4b2c3 !important}
+.ink-chat-composer button {touch-action:manipulation}
+.ink-shortcuts-trigger {flex-shrink:0}
+.ink-chat-composer button:not(.ink-chat-trigger):not(:disabled) {color:#d7e4ef}
+.ink-chat-trigger {
+  position:relative; width:36px !important; height:40px !important; min-width:36px;
+  flex:none; border:0; padding:0; border-radius:15px !important; color:#142a2b !important;
+  background:#9fdfd3 !important; transition:background .16s,transform .16s;
+}
+.ink-chat-trigger > svg {opacity:0}
+.ink-chat-trigger::before {
+  content:""; position:absolute; width:16px; height:2px; top:15px; left:10px;
+  border-radius:5px; background:currentColor; box-shadow:0 4px currentColor,0 8px currentColor;
+}
+.ink-chat-trigger[data-ink-open] {background:#c6f3ea !important}
+.ink-chat-trigger:active {transform:scale(.94)}
+.ink-site-model-bar {z-index:25}
+.ink-site-model-bar #onboarding-model-select {min-height:36px; flex-shrink:0}
+.ink-site-chat-header #onboarding-model-select {flex-shrink:0}
+.ink-site-chat-header button:has(svg.lucide-settings) {flex-shrink:0}
+.ink-chat-panel {
+  --surface:#1d2735; --fg:#edf2f9; --muted:#b0bed0; --accent:#a0e5d7; --line:#b8ceea26;
+  position:fixed; z-index:2147483000; box-sizing:border-box; margin:0; border:1px solid var(--line);
+  left:var(--ink-viewport-center-x,50%); bottom:calc(var(--ink-sheet-bottom,0px) + 8px);
+  width:min(342px,calc(var(--ink-viewport-width,100vw) - 20px));
+  max-height:min(32rem,calc(var(--ink-viewport-height,100vh) - 16px)); overflow:auto;
+  overscroll-behavior:contain; padding:14px; border-radius:22px;
+  background:var(--surface); color:var(--fg); box-shadow:0 12px 36px #070b1369;
+  font:400 14px/1.4 system-ui,sans-serif;
+  opacity:0; transform:translate(-50%,8px) scale(.985); transform-origin:bottom center;
+  visibility:hidden; pointer-events:none;
+  transition:transform 210ms cubic-bezier(.19,.8,.25,1),opacity 165ms,visibility 210ms;
+}
+.ink-chat-panel[data-open] {opacity:1;transform:translateX(-50%);visibility:visible;pointer-events:auto}
+.ink-chat-panel button,.ink-chat-panel a {
+  appearance:none; font:inherit; color:inherit; background:none; border:0;
+  padding:0; text-decoration:none; cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.ink-chat-panel :is(button,a):focus-visible {outline:2px solid var(--accent);outline-offset:1px}
+.ink-panel-head,.ink-panel-row,.ink-panel-tabs,.ink-scenes,.ink-colors,.ink-stepper {display:flex;align-items:center}
+.ink-panel-head {justify-content:space-between;margin-bottom:9px}
+.ink-panel-title {font-size:17px;font-weight:680;letter-spacing:.02em}
+.ink-chat-panel .ink-close {width:34px;height:34px;border-radius:12px;background:#ffffff0d;color:var(--muted);font-size:22px;line-height:1}
+.ink-panel-tabs {padding:3px;gap:4px;background:#111923;border-radius:13px;margin-bottom:11px}
+.ink-panel-tabs button {flex:1;min-height:36px;border-radius:10px;color:var(--muted)}
+.ink-panel-tabs button[aria-pressed="true"] {background:#30414e;color:var(--fg);font-weight:620}
+.ink-panel-row {justify-content:space-between;gap:8px;min-height:46px;border-top:1px solid var(--line)}
+.ink-label {font-size:13px;color:var(--muted)}
+.ink-scenes {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:6px 0 10px}
+.ink-scenes button {min-height:47px;min-width:0;border-radius:10px;border:1px solid var(--line);font-size:11px;color:var(--fg)}
+.ink-scenes button[aria-pressed="true"],.ink-colors button[aria-pressed="true"] {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ink-scenes [data-value="slate"] {background:#283441}
+.ink-scenes [data-value="fjord"] {background:linear-gradient(140deg,#183045,#295351)}
+.ink-scenes [data-value="plum"] {background:linear-gradient(140deg,#2e283d,#604970)}
+.ink-scenes [data-value="photo"] {background:#364252}
+.ink-stepper {gap:7px;font-variant-numeric:tabular-nums}
+.ink-stepper button {width:36px;height:36px;border-radius:11px;background:#ffffff12;font-size:19px}
+.ink-stepper button:disabled {opacity:.35}
+.ink-colors {gap:5px}
+.ink-colors button {width:34px;height:34px;border:1px solid var(--line);border-radius:12px;background:#ffffff0b;font-size:15px}
+.ink-panel-status {margin:4px 0 0;color:var(--muted);font-size:12px}
+.ink-panel-links {display:grid;gap:4px}
+.ink-panel-links :is(a,button) {display:flex;align-items:center;justify-content:space-between;text-align:left;min-height:44px;padding:0 10px;border-radius:10px;background:#ffffff08}
+.ink-panel-links :is(a,button):active {background:#ffffff18}
+.ink-panel-links button:disabled {opacity:.45;cursor:default}
+.ink-panel-links :is(a,button) {transition:background .15s,transform .15s}
+.ink-panel-links :is(a,button):active:not(:disabled) {transform:scale(.985)}
+.ink-panel-links span {color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.ink-chat-panel,.ink-chat-trigger{transition:none}}
+
+/* Use the visible WebView area for the site's original modal and drawer surfaces. */
+:root [data-ink-dialog-layout="center"] {
+  --ink-dialog-room:max(0px,calc(var(--ink-viewport-height,100vh) - 24px));
+  position:fixed !important;
+  inset:var(--ink-viewport-center-y,50%) auto auto var(--ink-viewport-center-x,50%) !important;
+  margin:0 !important; box-sizing:border-box;
+  width:min(32rem,calc(var(--ink-viewport-width,100vw) - 24px)) !important;
+  min-width:0 !important;
+  height:auto !important; min-height:min(8rem,var(--ink-dialog-room)) !important;
+  max-height:var(--ink-dialog-room) !important;
+  grid-auto-rows:max-content;
+  overflow-y:auto !important; overscroll-behavior:contain;
+  translate:none !important; transform:translate(-50%,-50%) !important;
+  animation:ink-settings-enter .18s ease-out backwards !important;
+}
+
+/* Keep lists and paging controls usable when the trigger sits in a scrolled detail. */
+:root [data-side][data-align]:has(> [data-ink-dialog-layout="scroll-popover"]) {
+  --ink-popover-room:max(0px,calc(var(--ink-viewport-height,100vh) - 24px));
+  position:fixed !important;
+  inset:var(--ink-viewport-center-y,50%) auto auto var(--ink-viewport-center-x,50%) !important;
+  width:min(24rem,calc(var(--ink-viewport-width,100vw) - 24px)) !important;
+  height:auto !important; max-height:none !important; max-width:none !important;
+  margin:0 !important; overflow:visible !important;
+  translate:none !important; transform:translate(-50%,-50%) !important;
+}
+:root [data-ink-dialog-layout="scroll-popover"] {
+  box-sizing:border-box; width:100% !important; min-width:0 !important; max-width:none !important;
+  height:auto !important; max-height:var(--ink-popover-room) !important;
+  overflow:auto !important; overscroll-behavior:contain; touch-action:pan-y;
+  animation:ink-settings-enter .18s ease-out backwards !important;
+}
+:root [data-ink-dialog-layout="scroll-popover"] [class~="overflow-y-auto"][class~="overscroll-contain"] {
+  flex-shrink:0;
+  max-height:min(16rem,max(3rem,calc(var(--ink-popover-room) - 5rem))) !important;
+  overflow-y:auto !important; touch-action:pan-y;
+}
+
+:root [data-ink-dialog-layout="sheet"],
+:root [data-ink-dialog-layout="drawer"] {
+  box-sizing:border-box;
+  min-height:min(9rem,var(--ink-sheet-height,90vh)) !important;
+  max-height:var(--ink-sheet-height,90vh) !important;
+  top:auto !important;
+  bottom:var(--ink-sheet-bottom,0px) !important;
+  border-radius:24px 24px 0 0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+:root [data-ink-dialog-layout="sheet"] {
+  overflow-y:auto !important;
+  transform:none !important;
+  translate:none !important;
+  opacity:1 !important;
+  animation:ink-sheet-enter 190ms cubic-bezier(.2,.8,.2,1) backwards !important;
+}
+@keyframes ink-sheet-enter {
+  from { margin-bottom:-14px; }
+  to { margin-bottom:0; }
+}
+/* Base UI drawers share the viewport fix, with their swipe and nested states intact. */
+:root [data-slot="drawer-content"][data-swipe-direction="down"][data-open]
+  [class~="max-h-[60dvh]"][class~="overflow-y-auto"] {
+  overscroll-behavior-y:contain;
+}
+:root [data-slot="drawer-content"][data-swipe-direction="down"][data-open]
+    > [class~="max-w-md"][class~="pb-8"]:has(> [class~="max-h-[60dvh]"][class~="overflow-y-auto"]) {
+  display:flex; flex-direction:column; min-height:0;
+}
+:root [data-slot="drawer-content"][data-swipe-direction="down"][data-open]
+    > [class~="max-w-md"][class~="pb-8"] > [class~="max-h-[60dvh]"][class~="overflow-y-auto"] {
+  min-height:0;
+}
+:root [data-slot="drawer-content"][data-swipe-direction="down"][data-open]:not(
+  [data-closed],[data-ending-style],[data-nested-drawer-open],[data-swiping],[data-swipe-dismiss]
+) {
+  translate:none !important;
+  transform:none !important;
+  transition:none !important;
+}
+:root[data-ink-chat-route] :is([role="dialog"],[role="alertdialog"])[class~="data-[open]:slide-in-from-bottom"] button {
+  touch-action:manipulation;
+}
+.ink-chat-composer button,
+.ink-site-chat-header button,
+.ink-site-model-bar button,
+.ink-chat-panel :is(button,a),
+:root[data-ink-chat-route] :is([role="dialog"],[role="alertdialog"])[class~="data-[open]:slide-in-from-bottom"] button {
+  -webkit-tap-highlight-color:transparent;
+  transition-property:scale,background-color,color,border-color,box-shadow;
+  transition-duration:150ms;
+  transition-timing-function:cubic-bezier(.2,.72,.25,1);
+}
+.ink-chat-panel :is(button,a),
+.ink-chat-composer button {touch-action:manipulation}
+.ink-chat-composer button:not(.ink-chat-trigger):active:not(:disabled),
+.ink-site-chat-header button:active:not(:disabled),
+.ink-site-model-bar button:active:not(:disabled),
+.ink-chat-panel :is(button,a):active:not(:disabled),
+:root[data-ink-chat-route] :is([role="dialog"],[role="alertdialog"])[class~="data-[open]:slide-in-from-bottom"] button:active:not(:disabled) {
+  scale:.965;
+}
+.ink-panel-links :is(a,button):active:not(:disabled) {transform:none}
+.ink-chat-panel .ink-close:active,.ink-stepper button:active:not(:disabled) {background:#ffffff22}
+.ink-chat-panel {box-shadow:0 13px 40px #070b1369,0 0 0 1px #0002}
+@media(prefers-reduced-motion:reduce) {
+  :root [data-ink-dialog-layout] {
+    animation:none !important;
+  }
+  .ink-chat-composer button,.ink-site-chat-header button,.ink-site-model-bar button,.ink-chat-panel :is(button,a),
+  :root[data-ink-chat-route] :is([role="dialog"],[role="alertdialog"])[class~="data-[open]:slide-in-from-bottom"] button {
+    transition:none;
+  }
+}
+/* Retain DZMM controls and use the portrait model arrangement inside WebView. */
+:root[data-ink-chat-route] [role="dialog"] [class~="short-landscape:flex-row"][class~="short-landscape:pl-[env(safe-area-inset-left)]"] {
+  display:flex; flex-direction:column !important; padding-inline:0 !important;
+  width:100%; min-width:0; min-height:0; overflow:hidden;
+}
+:root[data-ink-chat-route] [role="dialog"] [class~="short-landscape:flex-row"] > [class~="overflow-y-auto"]:first-child {
+  width:100%; min-width:0; min-height:0; flex:1 1 auto; overflow-x:hidden; overscroll-behavior-y:contain;
+}
+:root[data-ink-chat-route] [role="dialog"] [class~="short-landscape:flex-row"] > [class~="short-landscape:w-[min(45%,22rem)]"] {
+  position:static !important; width:100% !important; min-width:0;
+  flex:0 0 auto; border-left:0 !important; border-top:1px solid var(--border,#ffffff24) !important;
+  padding:10px 12px 12px !important; max-height:45%; overflow:auto;
+}
+:root[data-ink-chat-route] [role="dialog"] [class~="short-landscape:w-[min(45%,22rem)]"] [role="button"] {
+  min-width:0; gap:4px; padding-inline:8px;
+}
+:root[data-ink-chat-route] [role="dialog"] [class~="short-landscape:w-[min(45%,22rem)]"] button {
+  padding-inline:clamp(5px,2vw,12px);
+}
+
+/* Settings and other intentionally full-height dialogs also follow the keyboard. */
+:root [data-ink-dialog-layout="fullscreen"] {
+  position:fixed !important; inset:var(--ink-viewport-top,0px) 0 auto !important;
+  box-sizing:border-box; width:100% !important;
+  height:var(--ink-viewport-height,100vh) !important; max-height:var(--ink-viewport-height,100vh) !important;
+  overflow-y:auto !important; opacity:1 !important; translate:none !important; transform:none !important;
+  animation:ink-settings-enter .18s ease-out backwards !important;
+}
+@keyframes ink-settings-enter {from {opacity:.75} to {opacity:1}}
+
+.ink-site-shortcuts {
+  --ink-shortcut-room:min(400px,max(0px,calc(var(--ink-viewport-height,100vh) - 16px)));
+  box-sizing:border-box; width:100% !important; min-width:0 !important; max-width:none !important;
+  height:auto !important; min-height:min(8rem,var(--ink-shortcut-room)) !important;
+  max-height:var(--ink-shortcut-room) !important;
+  overflow-y:auto !important; overflow-x:hidden !important; overscroll-behavior:contain;
+  opacity:1 !important; visibility:visible !important; pointer-events:auto !important;
+  transform:none !important; padding:6px !important;
+  border-radius:18px; box-shadow:0 10px 28px #080d1680;
+  background-color:#19191e; background-color:hsl(var(--popover,240 9% 11%));
+  animation:ink-shortcut-enter .18s cubic-bezier(.2,.8,.2,1) backwards !important;
+}
+.ink-site-shortcuts [role="tablist"] {flex-shrink:0}
+.ink-site-shortcuts:has([role="tablist"]) {
+  display:flex; flex-direction:column; overflow:hidden !important;
+}
+.ink-site-shortcuts > :has([role="tablist"]) {
+  display:flex; flex-direction:column; flex:1 1 auto; min-height:0;
+}
+.ink-site-shortcuts > :has([role="tablist"]) > [class~="overflow-y-auto"] {
+  flex:1 1 auto; min-height:0; overflow-y:auto !important;
+  overscroll-behavior-y:contain; touch-action:pan-y;
+}
+.ink-site-shortcuts button {min-height:42px; white-space:normal; overflow-wrap:anywhere; touch-action:manipulation}
+@keyframes ink-shortcut-enter {from {opacity:.6;translate:0 6px} to {opacity:1;translate:0 0}}
+
+.ink-reader-avatar {
+  visibility:hidden; opacity:0; pointer-events:none;
+  transition:opacity .18s,scale .18s,visibility .18s;
+  scale:.94;
+}
+.ink-reader-avatar[data-ink-revealed] {
+  visibility:visible; opacity:1; pointer-events:auto; scale:1;
+}
+.ink-reader-avatar[data-ink-revealed] > div {
+  box-shadow:0 0 0 2px var(--ink-ui-accent,#a0e5d7),0 3px 12px #0005;
+}
+.ink-theme-row {border-top:1px solid var(--line); padding:9px 0}
+.ink-theme-swatches {display:grid; grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:6px}
+.ink-theme-swatches button,.ink-theme-swatches input {
+  box-sizing:border-box; width:100%; height:32px; border:1px solid var(--line); border-radius:10px;
+}
+.ink-theme-swatches input {padding:4px; background:#ffffff0b; cursor:pointer}
+.ink-chat-panel {
+  --accent:var(--ink-ui-accent,#a0e5d7);
+  --surface:color-mix(in srgb,#19212d 93%,var(--accent));
+  transition-timing-function:cubic-bezier(.16,.84,.28,1);
+}
+.ink-chat-trigger {background:var(--ink-ui-accent,#a0e5d7) !important;color:var(--ink-ui-on-accent,#142a2b) !important}
+.ink-chat-trigger[data-ink-open] {background:color-mix(in srgb,var(--ink-ui-accent,#a0e5d7) 89%,white) !important}
+.ink-chat-composer {box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink-ui-accent,#a0e5d7) 23%,transparent)}
+.ink-panel-tabs button[aria-pressed="true"] {background:color-mix(in srgb,#24323d 80%,var(--accent))}
+.ink-site-chat-header #onboarding-model-select {box-shadow:0 0 0 1px color-mix(in srgb,var(--ink-ui-accent,#a0e5d7) 28%,transparent)}
+:root[data-ink-charcoal] .ink-chat-panel {
+  --surface:#191919; --fg:#ededed; --muted:#b4b4b4; --line:#ffffff24; --accent:#bbb;
+}
+:root[data-ink-charcoal] .ink-chat-composer {background:#1b1b1b !important;box-shadow:inset 0 0 0 1px #ffffff24}
+:root[data-ink-charcoal] .ink-chat-trigger {background:#292929 !important;color:#ededed !important}
+:root[data-ink-charcoal] .ink-chat-trigger[data-ink-open] {background:#363636 !important}
+:root[data-ink-charcoal] .ink-panel-tabs {background:#111}
+:root[data-ink-charcoal] .ink-panel-tabs button[aria-pressed="true"] {background:#323232}
+:root[data-ink-charcoal] .ink-site-shortcuts {background:#1a1a1a;color:#ededed}
+:root[data-ink-charcoal] .ink-chat-reading:not([data-ink-scene="site"]) {--ink-bubble:#202020;--ink-reply:#2a2a2a}
+@media(prefers-reduced-motion:reduce){
+  .ink-site-shortcuts {animation:none !important}
+  .ink-reader-avatar{transition:none}
+}
+:root .ink-home-categories {
+  box-sizing:border-box; flex:0 0 auto; height:auto !important; min-height:0 !important;
+  max-height:min(460px,max(0px,calc(var(--ink-viewport-height,100vh) - 24px))) !important;
+  padding:12px; overflow-y:auto !important; overflow-x:hidden !important;
+  overscroll-behavior:contain; touch-action:pan-y; border-radius:16px;
+  border:1px solid #34343c;
+  border-color:hsl(var(--border,240 7% 22%));
+  background-color:#19191e;
+  background-color:hsl(var(--popover,240 9% 11%));
+  color:#f0f0f4;
+  color:hsl(var(--popover-foreground,240 15% 95%));
+  box-shadow:0 12px 30px #0006;
+}
+.ink-home-categories:not([data-ink-category-layer]) {
+  position:static !important; width:100%; margin:4px 0 10px;
+}
+.ink-home-category-inline {overflow:visible !important; max-height:none !important; min-height:min-content}
+.ink-site-shortcut-position,
+:root .ink-home-categories[data-ink-category-layer] {
+  position:fixed !important;
+  max-width:none !important; min-width:0 !important; margin:0 !important;
+  translate:none !important;
+}
+.ink-site-shortcut-position {
+  z-index:90; height:auto !important; pointer-events:auto !important;
+  inset:auto auto var(--ink-sheet-bottom,0px) var(--ink-viewport-center-x,50%) !important;
+  width:min(420px,calc(var(--ink-viewport-width,100vw) - 16px)) !important;
+  transform:translateX(-50%) !important;
+}
+.ink-site-shortcut-position.ink-site-shortcuts {border-radius:18px 18px 0 0}
+.ink-site-shortcut-position:not(.ink-site-shortcuts) {
+  max-height:none !important;
+  padding:0; border:0; background:transparent; overflow:visible;
+}
+.ink-site-shortcut-position::backdrop {background:transparent; pointer-events:none}
+:root .ink-home-categories[data-ink-category-layer] {
+  inset:var(--ink-viewport-center-y,50%) auto auto var(--ink-viewport-center-x,50%) !important;
+  width:min(560px,calc(var(--ink-viewport-width,100vw) - 24px)) !important;
+  transform:translate(-50%,-50%) !important;
+}
+.ink-home-categories [role="group"] [class~="flex-wrap"] {
+  display:flex; flex-direction:row; flex-wrap:wrap; gap:6px;
+}
+.ink-home-categories button[aria-pressed] {
+  min-height:44px; max-width:100%; white-space:normal; overflow-wrap:anywhere;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+
+/* Keep full-screen image slides in their own paint layer, below the viewer controls. */
+:root[data-ink-post-route] .h-dvh.flex:has(> .flex-1 > .bg-black > .swiper.h-full) {
+  height:100vh;
+  height:100dvh;
+}
+[data-image-viewer] {
+  background-color:#09090b;
+  backdrop-filter:none !important;
+}
+:is(:root[data-ink-post-route] .bg-black > .swiper.h-full, [data-image-viewer] .image-viewer-swiper) {
+  height:100%;
+  isolation:isolate;
+}
+:is(:root[data-ink-post-route] .bg-black > .swiper.h-full, [data-image-viewer] .image-viewer-swiper)
+  > .swiper-wrapper > .swiper-slide {
+  -webkit-backface-visibility:visible;
+  backface-visibility:visible;
+}
+:root[data-ink-post-route] .bg-black > .swiper.h-full .swiper-zoom-container > img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+/* The forum section picker uses the original buttons and focus/dismissal state. */
+:root .ink-forum-drawer {
+  position:fixed !important; z-index:60;
+  inset:auto 0 var(--ink-sheet-bottom,0px) !important;
+  width:100% !important; max-width:560px !important;
+  height:min(38rem,var(--ink-sheet-height,90vh)) !important; max-height:none !important;
+  margin:0 auto !important; padding:0 !important; box-sizing:border-box;
+  display:grid !important; grid-template-rows:auto minmax(0,1fr);
+  border:1px solid hsl(var(--border,240 7% 22%)); border-radius:24px 24px 0 0;
+  background:#19191e; background-color:hsl(var(--popover,240 9% 11%));
+  color:#f0f0f4; color:hsl(var(--popover-foreground,240 15% 95%));
+  overflow:hidden; opacity:1 !important; transform:none !important; translate:none !important;
+  transition:none !important; animation:none !important;
+}
+:root .ink-forum-drawer::backdrop {background:transparent; pointer-events:none}
+:root .ink-forum-drawer > [class~="max-w-md"][class~="pb-8"] {
+  display:flex; flex-direction:column; min-height:0; overflow:hidden;
+  max-width:none; width:100%; padding-bottom:12px;
+}
+:root .ink-forum-drawer > [class~="max-w-md"][class~="pb-8"] > [class~="overflow-y-auto"] {
+  flex:1 1 auto; min-height:0; max-height:none !important;
+  overflow-y:auto !important; overscroll-behavior-y:contain; touch-action:pan-y;
+}
+:root .ink-forum-drawer button {min-height:44px}
+
+.ink-forum-media-covered {visibility:hidden !important; pointer-events:none !important}
+.ink-forum-media {
+  position:absolute; inset:0; z-index:2; overflow:hidden;
+  background:#080808; user-select:none;
+}
+.ink-forum-media-surface {position:absolute; inset:0; touch-action:none}
+.ink-forum-media-surface > img {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+  pointer-events:none;
+}
+.ink-forum-media[hidden], .ink-forum-media [hidden] {display:none !important}
+.ink-forum-media-controls {
+  position:absolute; inset:auto 0 max(58px, env(safe-area-inset-bottom)); margin:auto;
+  width:max-content; max-width:100%; display:flex; align-items:center; gap:4px;
+  color:#fff; background:#1a1a1aed; border:1px solid #ffffff33; border-radius:25px; padding:2px 5px;
+}
+.ink-forum-media-controls output {font-size:13px; min-width:44px; text-align:center}
+.ink-forum-media-controls button,.ink-forum-media-status {
+  min-width:44px; min-height:44px; color:#fff; border-radius:22px; touch-action:manipulation;
+}
+.ink-forum-media-controls button {font-size:23px}
+.ink-forum-media-controls button:active:not(:disabled) {background:#ffffff20}
+.ink-forum-media-controls button:disabled {opacity:.35}
+.ink-forum-media-status {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  font-size:14px; width:max-content; padding:0 14px; background:#202024;
+}
