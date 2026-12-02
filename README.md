@@ -1,0 +1,1 @@
+# Majutsu-Index
